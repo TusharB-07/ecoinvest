@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investor Terminal | ClimateInvest</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body style="background: var(--bg-deep);">
+    <header>
+        <a href="/" class="logo">ECO<span>INVEST</span></a>
+        <nav>
+            <ul>
+                <!-- Dynamic via JS -->
+            </ul>
+        </nav>
+    </header>
+
+    <main class="section-container" style="margin-top: 80px;">
+        <div class="section-header">
+            <p>Institutional Terminal</p>
+            <h2>Portfolio Explorer</h2>
+        </div>
+
+        <!-- Metric Dashboard -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 50px; align-items: stretch;">
+            <div class="glass-card" style="padding: 25px; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <span class="card-tag" style="margin-bottom: 20px;">Asset Allocation</span>
+                <div style="width: 100%; height: 180px;">
+                    <canvas id="portfolioChart"></canvas>
+                </div>
+            </div>
+            <div class="glass-card" style="padding: 25px; text-align: center; display: flex; flex-direction: column; justify-content: center;">
+                <span class="card-tag">Available Capital</span>
+                <h3 style="font-family: 'Syncopate'; margin-top: 15px; color: var(--accent-gold); font-size: 2rem;">₹1.2 Cr</h3>
+                <p style="font-size: 0.6rem; color: #555; margin-top: 10px;">Institutional Liquidity</p>
+            </div>
+            <div class="glass-card" style="padding: 25px; text-align: center; display: flex; flex-direction: column; justify-content: center;">
+                <span class="card-tag">Impact Score</span>
+                <h3 style="font-family: 'Syncopate'; margin-top: 15px; font-size: 2rem;">840 Pts</h3>
+                <p style="font-size: 0.6rem; color: #555; margin-top: 10px;">Verified ESG Milestone</p>
+            </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 2fr; gap: 50px;">
+            <!-- Profile -->
+            <div>
+                <div class="form-container" style="margin: 0; width: 100%; max-width: 100%;">
+                    <h3 style="margin-bottom: 30px; font-family: 'Syncopate'; font-size: 1rem;">Asset Preferences</h3>
+                    <form id="investor-form">
+                        <label class="card-tag">Entity Name</label>
+                        <input type="text" name="organization" required placeholder="Green Capital Group">
+                        
+                        <label class="card-tag">Strategic Focus</label>
+                        <select name="investmentFocus">
+                            <option value="Solar">Solar</option>
+                            <option value="Wind">Wind</option>
+                            <option value="EV">EV & Mobility</option>
+                            <option value="Carbon">Carbon Tech</option>
+                            <option value="WaterWaste">Water & Waste</option>
+                            <option value="BioAgri">Bio & Agri</option>
+                            <option value="Hydrogen">Hydrogen</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        
+                        <button type="submit" class="primary-btn" style="width: 100%; margin-top: 20px;">Save Profile</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Market -->
+            <div>
+                <h3 style="margin-bottom: 30px; font-family: 'Syncopate'; font-size: 1rem;">Market Explorer</h3>
+                <div id="projects-grid" class="projects-grid" style="grid-template-columns: 1fr 1fr;">
+                    <!-- Market projects here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer style="padding: 50px 5%; text-align: center; border-top: 1px solid var(--border-thin); margin-top: 100px;">
+        <p style="font-size: 0.7rem; color: #555;">&copy; 2026 EcoInvest</p>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

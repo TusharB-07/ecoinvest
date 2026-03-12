@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoInvest</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="landing-page">
+    <header>
+        <a href="/" class="logo">ECO<span>INVEST</span></a>
+        <nav>
+            <ul>
+                <!-- Dynamic via JS -->
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1 class="hero-title">ECO<br>INVEST</h1>
+            <p class="hero-subtitle">AI-powered matchmaking between climate innovators and institutional capital. Evaluate, fund, and track green ventures with full transparency.</p>
+
+            <div class="hero-features">
+                <div class="feature-item">
+                    <div class="feature-icon">🌿</div>
+                    <span>Sustainable</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⚖️</div>
+                    <span>Verified</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📈</div>
+                    <span>Scalable</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🌍</div>
+                    <span>Global</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="section-container">
+            <div class="section-header">
+                <p>Marketplace</p>
+                <h2>AI-Evaluated Climate Listings</h2>
+            </div>
+
+            <div id="filter-tabs" style="display:flex; justify-content:center; gap:10px; margin-bottom:40px; flex-wrap:wrap;">
+                <button class="filter-tab active" data-filter="all">All Listings</button>
+                <button class="filter-tab" data-filter="Solar">Solar</button>
+                <button class="filter-tab" data-filter="Wind">Wind</button>
+                <button class="filter-tab" data-filter="EV">EV & Mobility</button>
+                <button class="filter-tab" data-filter="Carbon">Carbon Tech</button>
+                <button class="filter-tab" data-filter="WaterWaste">Water & Waste</button>
+                <button class="filter-tab" data-filter="BioAgri">Bio & Agri</button>
+                <button class="filter-tab" data-filter="Hydrogen">Hydrogen</button>
+                <button class="filter-tab" data-filter="Other">Other</button>
+            </div>
+
+            <div id="projects-grid" class="projects-grid">
+                <!-- Cards dynamically injected -->
+            </div>
+        </section>
+
+        <section class="section-container" style="background: #080a09; overflow: hidden;">
+            <div class="section-header">
+                <p>The Ecosystem Edge</p>
+                <h2>Why Institutional Capital Trusts Us</h2>
+            </div>
+
+            <div class="bento-grid">
+                <div class="bento-item bento-1 glass-card">
+                    <div style="font-size: 3rem; margin-bottom: 25px;">🛡️</div>
+                    <h3 style="font-family: 'Syncopate'; font-size: 1.5rem; margin-bottom: 15px;">AI-Powered Risk Engine</h3>
+                    <p style="color: #888; line-height: 1.8;">AI models generate risk and impact scores to assist admin decision-making — final approval stays with our verified team.</p>
+                </div>
+
+                <div class="bento-item bento-2 glass-card">
+                    <div style="display: flex; align-items: center; gap: 20px;">
+                        <div style="font-size: 2rem;">📈</div>
+                        <div>
+                            <h3 style="font-family: 'Syncopate'; font-size: 1rem;">Real-time Analytics</h3>
+                            <p style="color: #888; font-size: 0.85rem; margin-top: 5px;">Live tracking of carbon offsets and funding milestones.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bento-item bento-3 glass-card">
+                    <div style="font-size: 2rem; margin-bottom: 15px;">🤝</div>
+                    <h3 style="font-family: 'Syncopate'; font-size: 0.8rem; margin-bottom: 10px;">Expert Support</h3>
+                    <p style="color: #666; font-size: 0.75rem;">24/7 access to our climate analysts.</p>
+                </div>
+
+                <div class="bento-item bento-4 glass-card">
+                    <div style="font-size: 2rem; margin-bottom: 15px;">💎</div>
+                    <h3 style="font-family: 'Syncopate'; font-size: 0.8rem; margin-bottom: 10px;">Impact First</h3>
+                    <p style="color: #666; font-size: 0.75rem;">Every cent tracked for maximum transparency.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer style="padding: 50px 5%; text-align: center; border-top: 1px solid var(--border-thin);">
+        <p style="font-size: 0.7rem; color: #555; margin-bottom: 10px;">&copy; 2026 EcoInvest</p>
+        <a href="/login/admin" style="font-size: 0.6rem; color: #333; text-decoration: none; text-transform: uppercase; letter-spacing: 1px; opacity: 0.5; transition: opacity 0.3s;">Admin Portal</a>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Founder Profile | ClimateInvest</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body style="background: var(--bg-deep);">
+    <header>
+        <a href="/" class="logo">ECO<span>INVEST</span></a>
+        <nav>
+            <ul>
+                <!-- Dynamic via JS -->
+            </ul>
+        </nav>
+    </header>
+
+    <main class="section-container" style="margin-top: 60px;">
+        <!-- Dashboard Tabs -->
+        <div style="display: flex; gap: 20px; flex-wrap: wrap; row-gap: 15px; margin-top: 30px; margin-bottom: 35px; padding-bottom: 20px; border-bottom: 1px solid var(--border-thin);">
+            <button class="filter-tab active" id="tab-listings" onclick="switchTab('listings')">My Listings</button>
+            <button class="filter-tab" id="tab-analytics" onclick="switchTab('analytics')">Insights</button>
+            <button class="filter-tab" id="tab-profile" onclick="switchTab('profile')">My Profile</button>
+        </div>
+
+        <!-- My Listings Tab -->
+        <div id="section-listings">
+            <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 8px;">
+                <div style="width: 8px; height: 8px; border-radius: 50%; background: var(--accent-gold); box-shadow: 0 0 10px var(--accent-gold);"></div>
+                <p style="color: #ccc; font-size: 0.85rem; margin: 0; letter-spacing: 0.5px;">
+                    Admin review mandatory for all listings. Process duration: <span style="color: #fff; font-weight: 700;">24 Hours</span>.
+                </p>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                <h3 style="font-family: 'Syncopate'; font-size: 1rem; color: var(--accent-gold);">My Active Listings</h3>
+                <button id="toggle-list-form" class="primary-btn" style="width: auto; padding: 10px 25px; font-size: 0.7rem;">+ Add New Listing</button>
+            </div>
+            <div id="my-projects-grid" class="projects-grid">
+                <!-- User projects here -->
+            </div>
+        </div>
+
+        <!-- Insights Tab -->
+        <div id="section-analytics" style="display: none;">
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 30px; margin-bottom: 50px;">
+                <div class="glass-card" style="padding: 30px;">
+                    <span class="card-tag">Growth Trajectory</span>
+                    <div style="width: 100%; height: 250px; margin-top: 20px;">
+                        <canvas id="growthChart"></canvas>
+                    </div>
+                </div>
+                <div class="glass-card" style="padding: 30px; text-align: center; display: flex; flex-direction: column; justify-content: center;">
+                    <span class="card-tag">Network Reach</span>
+                    <h3 style="font-family: 'Syncopate'; margin-top: 20px; font-size: 2.5rem;" id="active-count">0</h3>
+                    <p style="color: #555; font-size: 0.7rem; margin-top: 10px;">Active Listings in Market</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Settings Tab -->
+        <div id="section-profile" style="display: none;">
+            <div class="glass-card" style="padding: 40px; max-width: 800px; margin: 0 auto;">
+                <div style="display: flex; gap: 30px; align-items: center; margin-bottom: 40px; border-bottom: 1px solid var(--border-thin); padding-bottom: 30px;">
+                    <div class="profile-avatar-container" onclick="document.getElementById('avatar-input').click()">
+                        <img id="profile-avatar-preview" src="https://ui-avatars.com/api/?name=User&background=c5a059&color=fff">
+                        <div class="avatar-overlay">
+                            <svg viewBox="0 0 24 24"><path d="M12 12m-3.2 0a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0" /> <path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5 5 5z" /></svg>
+                            <span>Change Photo</span>
+                        </div>
+                        <input type="file" id="avatar-input" style="display: none;" accept="image/*">
+                        <button type="button" class="camera-btn" title="Update Avatar">
+                            <svg viewBox="0 0 24 24"><path d="M12 12m-3.2 0a3.2 3.2 0 1 0 6.4 0a3.2 3.2 0 1 0 -6.4 0" /> <path d="M9 2L7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5 5 5z" /></svg>
+                        </button>
+                    </div>
+                    <div>
+                        <h2 id="profile-display-name" style="font-family: 'Syncopate'; font-size: 1.5rem; color: #fff;">Profile Name</h2>
+                        <p id="profile-display-email" style="color: var(--accent-gold); font-size: 0.8rem;"></p>
+                    </div>
+                </div>
+
+                <form id="profile-update-form">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div>
+                            <label class="card-tag">First Name *</label>
+                            <input type="text" name="firstName" id="profile-firstName-input" required placeholder="John">
+                        </div>
+                        <div>
+                            <label class="card-tag">Last Name *</label>
+                            <input type="text" name="lastName" id="profile-lastName-input" required placeholder="Doe">
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div>
+                            <label class="card-tag">Public Contact Email *</label>
+                            <input type="email" name="contact_email" id="profile-contact-email-input" required placeholder="public@networking.com">
+                        </div>
+                        <div>
+                            <label class="card-tag">Location *</label>
+                            <input type="text" name="location" id="profile-location-input" required placeholder="Singapore / Remote">
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <label class="card-tag">Account Login Email (Private)</label>
+                        <input type="email" id="profile-display-email-input" disabled style="opacity: 0.6; cursor: not-allowed; background: rgba(255,255,255,0.02);">
+                        <p style="font-size: 0.55rem; color: #555; margin-top: -15px; font-weight: 700;">FOR SECURITY, LOGIN EMAIL CANNOT BE CHANGED MANUALLY.</p>
+                    </div>
+
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                        <label class="card-tag">Professional Bio *</label>
+                        <span style="font-size: 0.6rem; color: #555; font-weight: 700;">MAX 300 CHARACTERS</span>
+                    </div>
+                    <textarea name="bio" id="profile-bio-input" rows="3" required placeholder="Climate tech enthusiast and strategic investor..." maxlength="300"></textarea>
+
+                    <label class="card-tag">LinkedIn Profile</label>
+                    <input type="url" name="linkedin" id="profile-linkedin-input" placeholder="https://linkedin.com/in/username">
+
+                    <button type="submit" class="primary-btn" style="margin-top: 20px;">Update Profile</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function switchTab(tab) {
+            document.querySelectorAll('[id^="section-"]').forEach(s => s.style.display = 'none');
+            document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+            document.getElementById('section-' + tab).style.display = 'block';
+            document.getElementById('tab-' + tab).classList.add('active');
+        }
+    </script>
+
+    <footer style="padding: 50px 5%; text-align: center; border-top: 1px solid var(--border-thin); margin-top: 100px;">
+        <p style="font-size: 0.7rem; color: #555;">&copy; 2026 EcoInvest</p>
+    </footer>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

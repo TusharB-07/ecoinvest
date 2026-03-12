@@ -1,0 +1,34 @@
+# Environment & Secrets
+.env
+*.env
+.venv/
+venv/
+env/
+# if you want to keep reference-ui.jpg locally but ignore it
+referance-ui.jpg
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Database
+*.sqlite3
+debug_db.py
+
+# System
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Project specific
+public/admin.js.map

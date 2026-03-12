@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Terminal | ECOINVEST</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body style="background: var(--bg-deep);">
+    <header>
+        <a href="/" class="logo">ECO<span>INVEST</span></a>
+        <nav>
+            <ul>
+                <li><a href="/#projects">Market</a></li>
+                <li><a href="/logout" class="login-btn">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="section-container" style="margin-top: 100px;">
+        <div class="section-header" style="text-align: left; margin-bottom: 50px; border-bottom: 1px solid var(--border-thin); padding-bottom: 30px;">
+            <p>System Governance</p>
+            <h2>Admin Terminal</h2>
+        </div>
+
+        <section id="admin-dashboard">
+            <h3 style="margin-bottom: 30px; font-family: 'Syncopate'; font-size: 1rem; color: var(--accent-gold);">Pending Venture Approvals</h3>
+            <div id="pending-projects-grid" class="projects-grid">
+                <!-- Pending projects will be loaded here -->
+                <p style="color: #555; font-family: 'Syncopate';">Initializing Terminal...</p>
+            </div>
+        </section>
+    </main>
+
+    <footer style="padding: 50px 5%; text-align: center; border-top: 1px solid var(--border-thin); margin-top: 100px;">
+        <p style="font-size: 0.7rem; color: #555;">&copy; 2026 EcoInvest</p>
+    </footer>
+
+    <script src="/static/script.js"></script>
+    <script src="/static/admin.js"></script>
+</body>
+</html>

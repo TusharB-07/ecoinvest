@@ -1,0 +1,9 @@
+Flask
+pymongo[srv]
+dnspython
+python-dotenv
+bcrypt
+Pillow
+gunicorn
+requests
+Flask-Session
